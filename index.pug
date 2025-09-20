@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+  head 
+      meta(charset="UTF-8")
+      meta(name="viewport", content="width=device-width, initial-scale=1.0")
+      title Сайт на Pug
+      link(rel="stylesheet", href="../css/style.css")
+  body
+    - var games = [{title: 'Minecraft', releaseDate: '18 ноября 2011', image: '../img/Minecraft_cover.png'},{title: 'Kerbal Space Program', releaseDate: '27 апреля 2015', image: '../img/KSP_cover.jpg'},{title: 'Portal 2', releaseDate: '19 апреля 2011', image: '../img/Portal2_cover.webp'},{title: 'BeamNG.drive', releaseDate: '29 мая 2015', image: '../img/BeamNGdrive_cover.png'},{title: 'Among Us', releaseDate: '15 июня 2018', image: '../img/Among_Us_cover.jpg'},{title: 'Satisfactory', releaseDate: '10 сентября 2024', image: '../img/Satisfactory_cover.jpeg'},{title: 'Plague Inc.', releaseDate: '26 мая 2012', image: '../img/plagueinc_cover.webp'}, {title: 'Workers & Resources: Soviet Republic', releaseDate: '20 июня 2024', image: '../img/Soviet_Republic_cover.jpg'}] 
+    .container
+      h1.title Мои любимые игры
+      p Среди множества игр на ПК у меня есть свои любимые. Minecraft привлекает свободой творчества и выживания, Kerbal Space Program даёт возможность запускать ракеты и покорять космос. В BeamNG.drive интересно экспериментировать с реалистичной физикой машин, а Among Us подходит для весёлой игры с друзьями. Satisfactory увлекает строительством фабрик и автоматизацией, а Plague Inc. — стратегией о распространении эпидемий.
+      ul.grid
+        each game in games
+          li.grid__item
+            article.card
+              a.card__image(href='')
+                img(src=game.image)
+              h3.card__title
+                a(href='')=game.title
+              span.card__date=game.releaseDate
+
+
